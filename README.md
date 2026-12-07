@@ -13,7 +13,7 @@ This kit gives your Codex the same Moody's / AIR CRE listings and Runner survey 
 | File | What it is |
 | --- | --- |
 | `AGENTS.md` | The always-on rules Codex follows every time you work in this folder. |
-| `skills/moodys-listings-getting-started/` | First-time setup questions: your name, submarkets, size range, Runner. |
+| `skills/moodys-listings-getting-started/` | First-time check: your Moody's login and Runner sign-in, using the team's default search settings. |
 | `skills/moodys-on-demand-search/` | How to search Moody's when you ask, and report the results. |
 | `skills/moodys-listing-no-duplicates/` | Checks before anything is added to Runner, so no property is entered twice. |
 | `config.toml.example` | The two connections Codex needs: Runner Ultra, and a browser for Moody's. |
@@ -35,7 +35,7 @@ When the broker pastes this repo link and says "Set yourself up from this repo",
 4. Tell the broker to run `codex mcp login runner` in Terminal and sign in to Runner with his own Lee email. Then Craig approves the connection in Runner.
 5. Check Node.js is installed (`node -v`, needs 20 or newer) so the Playwright browser can run. If it's missing, tell the broker to install it from https://nodejs.org.
 6. Restart Codex (or start a new session) in the `~/moodys-codex-kit` folder.
-7. Report back starting with "Report ready:": which files were copied where, whether Runner and Playwright are connected, and anything the broker still needs to do. Then run the first-time setup questions from the `moodys-listings-getting-started` skill.
+7. Report back starting with "Report ready:": which files were copied where, whether Runner and Playwright are connected, and anything the broker still needs to do. Then follow the `moodys-listings-getting-started` skill: open Moody's so the broker can sign in, check Runner, and run one sample search with the team defaults. Don't ask the broker for his name, submarkets, size range or FAR.
 8. Never ask for, type, or store the broker's Moody's login. The broker signs in to https://members.moodyscre.com himself in the browser window.
 
 ---
@@ -117,7 +117,7 @@ Open Codex in the `moodys-codex-kit` folder and type:
 Let's set up my Moody's listings assistant. Follow the moodys-listings-getting-started skill.
 ```
 
-Answer its questions (your name, submarkets, size range, sale or lease). Then try a search, for example:
+Codex won't ask you about your name, submarkets, size range or FAR. It uses the team defaults below, and only needs your Moody's login (typed in the browser window) and your Runner sign-in. Then try a search, for example:
 
 ```
 Search Moody's for industrial lease listings 20,000 to 50,000 SF in Riverside and Jurupa Valley.
@@ -132,6 +132,17 @@ Using Runner Ultra, who am I signed in as?
 ```
 
 It should show your own name, not someone else's.
+
+---
+
+## Team defaults (used automatically)
+
+Codex uses these without asking. You can change any of them just by saying so in chat.
+
+- **Market:** Inland Empire, East and West.
+- **Size:** buildings 8,000 SF and up, for sale and for lease. Suites 9,000 SF available and up.
+- **IOS (industrial outdoor storage):** IOS sites of any size. FAR (building SF ÷ land SF) of 0.35 or below counts as IOS, even with dock-high doors.
+- **Results:** here in chat, split into For sale and For lease.
 
 ---
 

@@ -23,6 +23,15 @@ These rules apply every time Codex runs in this folder. They give Codex the same
 - Never ask the broker to paste a password or sign-in code into the chat. If Moody's emails a sign-in code, ask the broker to type it into the browser window himself.
 - Runner access uses the broker's own Runner account, connected by browser sign-in (see README.md).
 
+## Team defaults (use without asking)
+Don't ask the broker for his name, submarkets, size range or FAR. Unless he says otherwise, search with:
+- Market: Inland Empire, East and West.
+- Size: buildings 8,000 SF and up, sale and lease. Suites 9,000 SF available and up.
+- IOS (industrial outdoor storage): include IOS sites of any size. FAR (building SF ÷ land SF) of 0.35 or below counts as IOS, even with dock-high doors.
+- Results: here in chat, split into For sale and For lease.
+
+The only setup items are the Moody's login (the broker types it in the browser window) and his Runner sign-in.
+
 ## Moody's search rules
 - Search read-only. Never edit, save, export or send anything on Moody's.
 - Leave out listings showing 0 SF or no current availability.
