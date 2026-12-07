@@ -1,0 +1,27 @@
+# Moody's Codex kit: MCP server entries for Codex
+#
+# Copy ONLY the [mcp_servers.runner] and [mcp_servers.playwright] blocks below
+# into your Codex config file:  ~/.codex/config.toml
+# (On Windows: C:\Users\<you>\.codex\config.toml)
+#
+# If your config.toml already has these server names, don't add them twice.
+#
+# Do NOT paste any password or token into this file.
+
+# --- Runner Ultra connector (remote server; sign in through the browser) ---
+# After adding this block, run:  codex mcp login runner
+# A browser opens: sign in to Runner with your own Lee email and approve.
+[mcp_servers.runner]
+url = "https://runner-ultra-mcp-production.up.railway.app/mcp"
+
+# Only if Runner gives you a personal access token instead of browser sign-in:
+# put the NAME of an environment variable here, never the token itself.
+# bearer_token_env_var = "RUNNER_ULTRA_TOKEN"
+
+# --- Browser for Moody's CRE (Playwright MCP, runs locally, needs Node.js 20+) ---
+# Opens a visible browser window so you can sign in to
+# https://members.moodyscre.com yourself.
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+startup_timeout_sec = 60
